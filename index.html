@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+  <title>История Казахстана XIII–XV вв. — Подготовка к экзамену</title>
+  <meta name="description" content="Учебный сайт по истории Казахстана: Монгольское нашествие, Золотая Орда, Ак Орда и Государство Эмира Тимура. Конспекты, схемы, хронология, словарь и тесты с разбором ошибок.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
+
+  <!-- Верхняя панель навигации -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" data-nav="home" aria-label="На главную">
+        <span class="brand-icon" aria-hidden="true">📜</span>
+        <span class="brand-text">
+          <strong>История Казахстана</strong>
+          <small>XIII–XV вв. · Экзамен</small>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <button type="button" class="nav-link" data-nav="home">Главная</button>
+        <button type="button" class="nav-link" data-nav="timeline">Хронология</button>
+        <button type="button" class="nav-link" data-nav="glossary">Словарь</button>
+        <button type="button" class="nav-link" data-nav="tests">Тесты</button>
+        <button type="button" class="nav-link" data-nav="stats">Моя статистика</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Переключить тему" title="Светлая / тёмная тема">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Хлебные крошки -->
+  <div class="breadcrumbs-bar" id="breadcrumbs-bar" hidden>
+    <div class="container">
+      <nav aria-label="Хлебные крошки" id="breadcrumbs" class="breadcrumbs"></nav>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="container" id="app-root">
+      <noscript>
+        <div class="card">
+          <h2>Требуется JavaScript</h2>
+          <p>Для работы интерактивных конспектов, словаря, хронологии и тестов включите JavaScript в браузере.</p>
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- Кнопка "К началу" -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="К началу страницы" title="К началу" hidden>
+    ↑
+  </button>
+
+  <!-- Поповер для объяснения терминов (работает и на телефоне, и на ПК) -->
+  <div id="term-popover" class="term-popover" role="dialog" aria-modal="false" aria-labelledby="term-popover-title" hidden>
+    <div class="term-popover-header">
+      <strong id="term-popover-title"></strong>
+      <button type="button" id="term-popover-close" class="term-popover-close" aria-label="Закрыть подсказку">✕</button>
+    </div>
+    <p id="term-popover-body" class="term-popover-body"></p>
+    <div id="term-popover-meta" class="term-popover-meta"></div>
+  </div>
+
+  <!-- Мобильная нижняя навигация -->
+  <nav class="mobile-bottom-nav" aria-label="Нижняя навигация">
+    <button type="button" class="mobile-nav-btn" data-nav="home">
+      <span class="mobile-nav-icon" aria-hidden="true">🏠</span>
+      <span>Темы</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="timeline">
+      <span class="mobile-nav-icon" aria-hidden="true">⏳</span>
+      <span>Даты</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="glossary">
+      <span class="mobile-nav-icon" aria-hidden="true">📖</span>
+      <span>Словарь</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="tests">
+      <span class="mobile-nav-icon" aria-hidden="true">✅</span>
+      <span>Тесты</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="stats">
+      <span class="mobile-nav-icon" aria-hidden="true">📊</span>
+      <span>Прогресс</span>
+    </button>
+  </nav>
+
+  <!-- Подключение данных и модулей (работает без сервера и без сборщика) -->
+  <script src="data/content.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/questions_t1.js"></script>
+  <script src="data/questions_t2.js"></script>
+  <script src="data/questions_t3.js"></script>
+  <script src="data/questions_t4.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
