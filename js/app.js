@@ -191,7 +191,7 @@
       <section class="hero-card">
         <h1>Подготовка к экзамену по истории Казахстана</h1>
         <p class="hero-subtitle">
-          Четыре ключевые темы XIII–XV вв.: от Монгольского нашествия до Государства Эмира Тимура.
+          Семь ключевых тем XIII–XV вв.: от Монгольского нашествия до образования Казахского ханства.
           Материал строго по конспекту, наглядные векторные схемы, интерактивная хронология, словарь терминов и банк из <strong>${totalQ} вопросов</strong> с разбором каждой ошибки.
         </p>
         <div class="hero-actions">
@@ -395,7 +395,7 @@
     appRoot.innerHTML = `
       <section class="card">
         <h1>⏳ Общая хронология (1155–1500 гг.)</h1>
-        <p style="color:var(--text-muted);">Все даты из конспекта с цветовой кодировкой по 4 темам. Нажмите на кнопку раздела, чтобы перейти прямо к нужному месту в конспекте.</p>
+        <p style="color:var(--text-muted);">Все даты из конспекта с цветовой кодировкой по 7 темам. Нажмите на кнопку раздела, чтобы перейти прямо к нужному месту в конспекте.</p>
         <div class="filter-pills">
           <button type="button" class="pill-btn ${f === 'all' ? 'active' : ''}" data-tl-filter="all">Все темы (${window.TIMELINE_DATA.length})</button>
           ${window.TOPICS_DATA.map((t) => `
@@ -515,8 +515,8 @@
 
         <div class="filter-pills" style="margin-bottom:0;">
           <button type="button" class="pill-btn ${appState.glossaryTopicFilter === 'all' ? 'active' : ''}" data-g-top="all">Все темы</button>
-          ${[1, 2, 3, 4].map((id) => `
-            <button type="button" class="pill-btn ${String(appState.glossaryTopicFilter) === String(id) ? 'active' : ''}" data-g-top="${id}">Тема ${id}</button>
+          ${window.TOPICS_DATA.map((t) => `
+            <button type="button" class="pill-btn ${String(appState.glossaryTopicFilter) === String(t.id) ? 'active' : ''}" data-g-top="${t.id}">Тема ${t.id}</button>
           `).join('')}
         </div>
       </section>
@@ -1325,6 +1325,15 @@
     const entry = window.GLOSSARY_DATA.find((g) => g.term === termKey || g.term.toLowerCase().includes((termKey || '').toLowerCase()));
     if (!entry) return;
     activeChipEl = chipEl;
+    let themeScope = '';
+    for (let node = chipEl; node && node !== document.body; node = node.parentElement) {
+      const topicClass = Array.from(node.classList).find((c) => /^topic-\d+$/.test(c));
+      if (topicClass) {
+        themeScope = topicClass;
+        break;
+      }
+    }
+    popover.className = `term-popover ${themeScope || 'topic-' + entry.topicId}`;
     popoverTitle.textContent = entry.term;
     popoverBody.textContent = entry.definition;
     const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
